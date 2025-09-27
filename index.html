@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 3 - DOM Implementation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f9;
+    }
+
+    header {
+      background: #333;
+      color: #fff;
+      padding: 20px;
+      font-size: 28px;
+    }
+
+    .container {
+      margin: 40px auto;
+      max-width: 600px;
+    }
+
+    .boxes {
+      display: flex;
+      justify-content: space-around;
+      margin: 30px 0;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    .input-section {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+      border: 2px solid #333;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="greeting">Hello</header>
+
+  <div class="container">
+    <div class="boxes">
+      <div class="box" id="redBox">Red</div>
+      <div class="box" id="blueBox">Blue</div>
+      <div class="box" id="greenBox">Green</div>
+      <div class="box" id="yellowBox">Yellow</div>
+    </div>
+
+    <div class="input-section">
+      <input type="text" id="nameInput" placeholder="Enter your name">
+      <button id="greetBtn">Greet Me</button>
+    </div>
+  </div>
+
+  <script>
+    // Greeting functionality
+    const greetBtn = document.getElementById("greetBtn");
+    const nameInput = document.getElementById("nameInput");
+    const greeting = document.getElementById("greeting");
+
+    greetBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      if (name) {
+        greeting.textContent = `Hello, ${name}`;
+      } else {
+        greeting.textContent = "Hello";
+      }
+    });
+
+    // Box color functionality
+    const redBox = document.getElementById("redBox");
+    const blueBox = document.getElementById("blueBox");
+    const greenBox = document.getElementById("greenBox");
+    const yellowBox = document.getElementById("yellowBox");
+
+    redBox.addEventListener("click", () => {
+      redBox.style.backgroundColor = "red";
+      redBox.style.color = "white";
+    });
+
+    blueBox.addEventListener("click", () => {
+      blueBox.style.backgroundColor = "blue";
+      blueBox.style.color = "white";
+    });
+
+    greenBox.addEventListener("click", () => {
+      greenBox.style.backgroundColor = "green";
+      greenBox.style.color = "white";
+    });
+
+    yellowBox.addEventListener("click", () => {
+      yellowBox.style.backgroundColor = "yellow";
+      yellowBox.style.color = "black";
+    });
+  </script>
+
+</body>
+</html>
